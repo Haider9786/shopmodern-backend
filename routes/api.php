@@ -42,3 +42,11 @@ Route::post('/accounts/signup', [AccountController::class, 'signup']);
 Route::post('/accounts/login', [AccountController::class, 'login']);
 Route::put('/accounts/{id}', [AccountController::class, 'update']);
 Route::delete('/accounts/{id}', [AccountController::class, 'destroy']);
+
+// Temporary route to clear cache - remove after fixing
+Route::get('/clear-cache', function () {
+    \Artisan::call('route:clear');
+    \Artisan::call('cache:clear');
+    \Artisan::call('config:clear');
+    return response()->json(['message' => 'Cache cleared successfully']);
+});
