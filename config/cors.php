@@ -22,6 +22,7 @@ return [
     'allowed_origins' => [
         'http://localhost:5173',
         'https://camcorder-cherry-byte-relation.trycloudflare.com',
+        'https://admin-dashboard-template-beige.vercel.app',
     ],
 
     'allowed_origins_patterns' => [],
