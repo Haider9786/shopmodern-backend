@@ -23,6 +23,7 @@ return [
         'http://localhost:5173',
         'https://camcorder-cherry-byte-relation.trycloudflare.com',
         'https://admin-dashboard-template-beige.vercel.app',
+        'https://shopmodern-storefront.vercel.app',
     ],
 
     'allowed_origins_patterns' => [],
