@@ -1,0 +1,30 @@
+General
+Name:shopmodern-db
+A unique name for your database.
+Created
+a minute ago
+Status
+available
+PostgreSQL Version
+18
+Region
+Oregon (US West)
+Read Replicas
+Storage
+Fetching storage metrics
+Storage Autoscaling
+Disabled
+Datadog API Key
+Connection Pool
+Run a connection pool alongside your instance.
+Disabled
+Connections
+Hostname:dpg-daah1ntg1s2s73d5orog-a
+An internal hostname used by your Render services.
+Port:5432
+Database:shopmodern_db_kb6u
+Username:shopmodern_db_kb6u_user
+Password:mC27LYtxpMAvjmQ3Jubrk6ODnB3RTf02
+Internal Database URL:postgresql://shopmodern_db_kb6u_user:mC27LYtxpMAvjmQ3Jubrk6ODnB3RTf02@dpg-daah1ntg1s2s73d5orog-a/shopmodern_db_kb6u
+External Database URL:postgresql://shopmodern_db_kb6u_user:mC27LYtxpMAvjmQ3Jubrk6ODnB3RTf02@dpg-daah1ntg1s2s73d5orog-a.oregon-postgres.render.com/shopmodern_db_kb6u
+PSQL Command:PGPASSWORD=mC27LYtxpMAvjmQ3Jubrk6ODnB3RTf02 psql -h dpg-daah1ntg1s2s73d5orog-a.oregon-postgres.render.com -U shopmodern_db_kb6u_user shopmodern_db_kb6u

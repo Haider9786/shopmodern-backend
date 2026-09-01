@@ -42,6 +42,8 @@ Route::post('/accounts/signup', [AccountController::class, 'signup']);
 Route::post('/accounts/login', [AccountController::class, 'login']);
 Route::put('/accounts/{id}', [AccountController::class, 'update']);
 Route::delete('/accounts/{id}', [AccountController::class, 'destroy']);
+Route::get('/accounts/customer/stats', [AccountController::class, 'getCustomerStats']);
+Route::get('/accounts/customer/{id}', [AccountController::class, 'getCustomerDetail']);
 
 // Temporary route to clear cache - remove after fixing
 Route::get('/clear-cache', function () {

@@ -96,7 +96,15 @@ class AccountController extends Controller
             return response()->json(['message' => 'Account not found'], 404);
         }
 
-        $account->update($request->all());
+        $validated = $request->validate([
+            'name' => 'sometimes|required|string',
+            'email' => 'sometimes|required|email|unique:accounts,email,' . $id,
+            'address' => 'nullable|string',
+            'city' => 'nullable|string',
+            'zip_code' => 'nullable|string',
+        ]);
+
+        $account->update($validated);
 
         return $account;
     }
@@ -112,5 +120,62 @@ class AccountController extends Controller
         $account->delete();
 
         return response()->json(['message' => 'Account deleted']);
+    }
+
+    public function getCustomerStats()
+    {
+        $accounts = Account::where('role', 'customer')->get();
+        
+        $customers = $accounts->map(function ($account) {
+            $orders = \App\Models\Order::where('customer_email', $account->email)->get();
+            
+            return [
+                'id' => $account->id,
+                'name' => $account->name,
+                'email' => $account->email,
+                'avatar' => $account->avatar,
+                'address' => $account->address,
+                'city' => $account->city,
+                'zip_code' => $account->zip_code,
+                'order_count' => $orders->count(),
+                'total_value' => $orders->sum('total_amount'),
+                'last_order_date' => $orders->max('created_at'),
+                'created_at' => $account->created_at,
+            ];
+        });
+
+        return response()->json($customers);
+    }
+
+    public function getCustomerDetail($id)
+    {
+        $account = Account::find($id);
+
+        if (!$account) {
+            return response()->json(['message' => 'Account not found'], 404);
+        }
+
+        $orders = \App\Models\Order::where('customer_email', $account->email)
+            ->with('items')
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        $customerData = [
+            'id' => $account->id,
+            'name' => $account->name,
+            'email' => $account->email,
+            'avatar' => $account->avatar,
+            'address' => $account->address,
+            'city' => $account->city,
+            'zip_code' => $account->zip_code,
+            'role' => $account->role,
+            'order_count' => $orders->count(),
+            'total_value' => $orders->sum('total_amount'),
+            'last_order_date' => $orders->max('created_at'),
+            'created_at' => $account->created_at,
+            'orders' => $orders,
+        ];
+
+        return response()->json($customerData);
     }
 }
