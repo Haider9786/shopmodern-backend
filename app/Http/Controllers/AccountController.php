@@ -124,7 +124,9 @@ class AccountController extends Controller
 
     public function getCustomerStats()
     {
-        $accounts = Account::where('role', 'customer')->get();
+        $accounts = Account::where('role', 'customer')
+            ->whereNotNull('role')
+            ->get();
         
         $customers = $accounts->map(function ($account) {
             $orders = \App\Models\Order::where('customer_email', $account->email)->get();
@@ -149,10 +151,12 @@ class AccountController extends Controller
 
     public function getCustomerDetail($id)
     {
-        $account = Account::find($id);
+        $account = Account::where('id', $id)
+            ->where('role', 'customer')
+            ->first();
 
         if (!$account) {
-            return response()->json(['message' => 'Account not found'], 404);
+            return response()->json(['message' => 'Customer not found'], 404);
         }
 
         $orders = \App\Models\Order::where('customer_email', $account->email)
